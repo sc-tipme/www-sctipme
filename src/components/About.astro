@@ -1,0 +1,163 @@
+---
+const certifications = [
+  {
+    title: "AWS Certified Cloud Practitioner",
+    href: "https://www.credly.com/badges/3f43a021-24c9-4065-b32b-63866a2e4963/public_url",
+    image:
+      "https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
+  },
+  {
+    title: "AWS Certified Solutions Architect – Associate",
+    href: "https://www.credly.com/badges/21a62f22-3a74-4312-ac3a-782cc37534c1/public_url",
+    image:
+      "https://images.credly.com/size/340x340/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png",
+  },
+  {
+    title: "Microsoft Certified: Azure Fundamentals",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/jasonouellet/B227B53328D1A0D7?sharingId=44C6B45C84E0D424",
+    image:
+      "https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-fundamentals-badge.svg",
+  },
+  {
+    title: "Kubernetes and Cloud Native Associate (KCNA)",
+    href: "https://www.credly.com/badges/6b65b63c-5672-4942-bb18-867fad3d6a6b/public_url",
+    image:
+      "https://images.credly.com/size/340x340/images/f28f1d88-428a-47f6-95b5-7da1dd6c1000/KCNA_badge.png",
+  },
+  {
+    title: "HashiCorp Certified: Terraform Associate",
+    href: "https://www.credly.com/badges/83df8333-9ae8-428d-941a-842fe7107ebd/public_url",
+    image:
+      "https://images.credly.com/size/340x340/images/0dc62494-dc94-469a-83af-e35309f27356/blob",
+  },
+  {
+    title: "Certified SAFe 5 DevOps Practitioner",
+    href: "https://www.credly.com/badges/92f59d8a-b0e2-46a3-9e50-dfda58ac90dc/public_url",
+    image:
+      "https://images.credly.com/size/340x340/images/050eb175-b923-4c68-9dfe-aa8da5f43281/cert_mark_SDP_badge_large_300px.png",
+  },
+];
+---
+
+<section id="a-propos" class="bg-slate-50 dark:bg-white/5">
+  <div class="mx-auto max-w-6xl px-6 py-20">
+    <div class="grid gap-12 sm:grid-cols-3">
+      <div class="sm:col-span-2">
+        <h2
+          class="text-3xl font-bold text-brand-dark sm:text-4xl dark:text-white"
+        >
+          À propos
+        </h2>
+        <p class="mt-6 text-brand-ink dark:text-brand-light">
+          Jason Ouellet, conseiller senior en technologies de l'information,
+          indépendant depuis janvier 2000. Basé à Rimouski, j'offre mes services
+          aux PME, entrepreneurs et organisations de ma région afin de partager
+          mon expertise à travers des mandats spéciaux, taillés sur mesure pour
+          chaque client.
+        </p>
+        <p class="mt-4 text-brand-ink dark:text-brand-light">
+          Mon objectif : rendre accessibles aux entrepreneurs des pratiques et
+          technologies habituellement réservées aux grandes organisations.
+        </p>
+        <h3 class="mt-10 text-lg font-semibold text-brand-dark dark:text-white">
+          Certifications
+        </h3>
+        <ul class="mt-4 flex flex-wrap gap-4">
+          {
+            certifications.map((cert) => (
+              <li>
+                <a
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={cert.title}
+                  class="block transition hover:opacity-80"
+                >
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    class="h-16 w-16 object-contain"
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div
+        class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-brand-dark"
+      >
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand">
+          Entreprise
+        </p>
+        <p class="mt-2 text-lg font-semibold text-brand-dark dark:text-white">
+          Services-Conseils TI PME
+        </p>
+        <p class="mt-1 text-sm text-brand-ink dark:text-brand-light">
+          Rimouski, Qc · +25 ans d'expérience en TI
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          Entreprise:
+          <a
+            href="https://www.linkedin.com/company/services-conseils-ti-pme"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="LinkedIn entreprise"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 text-brand-ink transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-brand-light"
+          >
+            <span class="sr-only">LinkedIn entreprise</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              ></path>
+            </svg>
+          </a>
+          <a
+            href="https://github.com/orgs/sc-tipme"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub entreprise"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 text-brand-ink transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-brand-light"
+          >
+            <span class="sr-only">GitHub entreprise</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+          </a>
+          Personnel:
+          <a
+            href="https://www.linkedin.com/in/jasonouellet/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="LinkedIn personnel"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 text-brand-ink transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-brand-light"
+          >
+            <span class="sr-only">LinkedIn personnel</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              ></path>
+            </svg>
+          </a>
+          <a
+            href="https://github.com/jasonouellet/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub personnel"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 text-brand-ink transition hover:border-brand hover:text-brand dark:border-white/10 dark:text-brand-light"
+          >
+            <span class="sr-only">GitHub personnel</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.42-1.305.763-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
