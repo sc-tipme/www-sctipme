@@ -1,0 +1,83 @@
+name: CI - Validation & Quality Checks & Plan IaC
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+
+jobs:
+  validate-app:
+    name: Validate Astro App
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate SEO generated files
+        run: npm run validate:seo
+
+      - name: Astro Check
+        run: npx astro check
+
+      - name: Build
+        run: npm run build
+
+  validate-iac:
+    name: Validate & Plan Terraform
+    if: github.event_name != 'pull_request' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./iac
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        working-directory: .
+        run: npm ci
+
+      - name: Build Worker artifact for plan validation
+        working-directory: .
+        run: |
+          npm run build
+          npx esbuild dist/server/entry.mjs --bundle --format=esm --platform=neutral --external:cloudflare:workers --outfile=dist/server/worker.mjs
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.1
+
+      - name: Format Check
+        run: terraform fmt -check
+
+      - name: Init
+        run: terraform init
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TF_TOKEN_app_terraform_io: ${{ secrets.HCP_TOKEN }}
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Terraform Plan (validation only)
+        run: terraform plan -input=false -refresh=false -out=tfplan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TF_TOKEN_app_terraform_io: ${{ secrets.HCP_TOKEN }}
+          TF_VAR_cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
