@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tipme.ca/sitemap-index.xml
+Sitemap: https://www.sc-tipme.ca/sitemap-index.xml
