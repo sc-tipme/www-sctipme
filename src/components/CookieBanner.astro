@@ -1,0 +1,137 @@
+---
+
+---
+
+<!-- Overlay sombre + conteneur centré -->
+<div
+  id="cookie-banner"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden"
+>
+  <!-- Carte modale imposante -->
+  <div
+    class="max-w-lg w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center sm:text-left"
+  >
+    <div class="space-y-3">
+      <div
+        class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue dark:text-sky-400 text-2xl"
+      >
+        🍪
+      </div>
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">
+        Gestion de vos témoins (Cookies)
+      </h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        Nous utilisons des témoins pour analyser le trafic de notre site.
+        Veuillez indiquer votre préférence quant aux témoins d'analyse non
+        essentiels.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Pour en savoir plus sur le traitement de vos données, consultez notre
+        <a
+          href="/politique-de-confidentialite"
+          class="text-brand-blue dark:text-sky-400 underline font-semibold"
+          >Politique de confidentialité</a
+        >.
+      </p>
+    </div>
+
+    <!-- Actions bien visibles -->
+    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+      <button
+        id="reject-cookies"
+        type="button"
+        class="w-full sm:w-1/2 py-3 px-4 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer text-center"
+      >
+        Refuser non essentiels
+      </button>
+      <button
+        id="accept-cookies"
+        type="button"
+        class="w-full sm:w-1/2 py-3 px-4 rounded-xl text-sm font-bold bg-brand-green hover:opacity-90 text-white transition-opacity shadow-sm cursor-pointer text-center"
+      >
+        Tout accepter
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const COOKIE_CONSENT_KEY = "jmj_cookie_consent";
+    const G_ANALYTICS_ID = "G-K4EFSF87HG";
+
+    // Initialize the dataLayer
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
+    // Définir l'état par défaut du Consent Mode Google à "denied" (refusé)
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      functionality_storage: "granted",
+      security_storage: "granted",
+    });
+
+    function showBanner() {
+      const banner = document.getElementById("cookie-banner");
+      if (banner) {
+        banner.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById("cookie-banner");
+      if (banner) {
+        banner.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function updateConsent(granted) {
+      if (granted) {
+        // Mettre à jour le Consent Mode pour Google
+        gtag("consent", "update", {
+          analytics_storage: "granted",
+        });
+        // Pousser un événement personnalisé pour déclencher les balises non-Google dans GTM
+        window.dataLayer.push({ event: "cookie_consent_granted" });
+      }
+    }
+
+    function initCookieBanner() {
+      const btnAccept = document.getElementById("accept-cookies");
+      const btnReject = document.getElementById("reject-cookies");
+      const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+
+      if (consent === "granted") {
+        updateConsent(true);
+      } else if (!consent) {
+        showBanner();
+      }
+
+      btnAccept?.addEventListener("click", () => {
+        localStorage.setItem(COOKIE_CONSENT_KEY, "granted");
+        hideBanner();
+        updateConsent(true);
+      });
+
+      btnReject?.addEventListener("click", () => {
+        localStorage.setItem(COOKIE_CONSENT_KEY, "denied");
+        hideBanner();
+      });
+
+      document.querySelectorAll(".open-cookie-settings").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          showBanner();
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initCookieBanner);
+    document.addEventListener("astro:page-load", initCookieBanner);
+  })();
+</script>
