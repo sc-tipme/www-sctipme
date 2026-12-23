@@ -1,0 +1,15 @@
+terraform {
+  required_version = ">= 1.17.0"
+  required_providers {
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.28"
+    }
+  }
+  cloud {
+    organization = "JasonOuellet"
+    workspaces {
+      name = "www-sctipme"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+cloudflare_account_id = ""
+cloudflare_zone_id    = ""
+domain_name           = "tipme.ca"
+site_name             = "www-sctipme"
+worker_name           = "www-sctipme"
