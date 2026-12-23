@@ -1,32 +1,44 @@
-# Business Source License 1.0
+Business Source License 1.1
 
-Licensor: Services-Conseils TI PME / Jason Ouellet
-Licensed Work: Project PULSE and all of its associated software components.
-Change Date: [2035-01-01]
-Change License: Apache License, Version 2.0
+Parameters
 
-## 1. Grant of License
+Licensor:
+Jason Ouellet
 
-The Licensor hereby grants you the right to use, copy, modify, create derivative works, distribute, and publicly display the Licensed Work, subject to the terms and Additional Use Grants specified below.
+Licensed Work:
+The Licensed Work is the code, prompt templates, agent specifications, documentation, and related materials made available by Licensor under this License, including any updates or modifications provided by Licensor.
 
-## 2. Additional Use Grants (Granted Permissions)
+Change Date:
+2030-01-01
 
-You are expressly authorized to run, host, modify, and use the software **FREE OF CHARGE** for:
-1. **Non-profit self-hosting for associations and clubs:** Any sports club, association, or non-profit organization that deploys and uses the application for its own internal management and member coordination.
-2. **Personal and academic use:** Any developer or student wishing to audit, test, learn from, or contribute to the project.
+Change License:
+GNU General Public License v3.0 or later (GPL-3.0-or-later)
 
-## 3. License Limitations (Commercial Restrictions)
+Additional Use Grant:
+Use of the Licensed Work is freely permitted for:
+1. Non-profit organizations (NPOs / OSBL), non-governmental organizations, charities, educational institutions, and public research bodies;
+2. Personal evaluation, educational use, local development, and testing;
+3. Internal operations of Small and Medium Enterprises (SMEs) with fewer than 50 employees or less than $5,000,000 USD in annual revenue.
 
-Any use of the software to provide a paid service to third parties or to directly compete with the Licensor's commercial offering is **PROHIBITED** without first acquiring a Commercial License.
+Any commercial hosting, direct resale, offering as a managed service, or incorporation into paid commercial products by any enterprise or entity exceeding the SME limits is strictly prohibited without a separate written commercial license from the Licensor.
 
-The following are notably considered restricted uses requiring a paid license:
-- Reselling or hosting the software as a Cloud / SaaS (Software as a Service) offering marketed to third parties.
-- Integrating all or part of the source code into a paid proprietary software offering.
+--------------------------------------------------------------------------------
 
-## 4. Change License (Open-Source Conversion Clause)
+Terms
 
-On the date specified in the **Change Date** field above (or 4 years after the release of each specific version of the code), the license applicable to that version of the software will automatically and permanently convert to the terms of the **Apache License, Version 2.0** open-source license.
+Licensor hereby grants you the right to Use the Licensed Work subject to the terms below.
 
-## 5. Commercial Licensing
+1. Grant of License.
+Licensor grants you a non-exclusive, royalty-free, worldwide license to Use the Licensed Work, subject to the conditions in Section 2 below. "Use" includes accessing, copying, modifying, and running the Licensed Work, but only for the purposes permitted under the Additional Use Grant.
 
-For any request regarding commercial exploitation, integration, or managed hosting that does not comply with section 2, please contact the Licensor at: [info@tipme.ca]
+2. Conditions.
+You must retain all copyright notices, license texts, and attribution notices present in the Licensed Work. You must not Use the Licensed Work for any purpose that is not permitted under the Additional Use Grant without obtaining a separate commercial license from Licensor.
+
+3. Change to Change License.
+Effective as of the Change Date, or such earlier date as declared by Licensor, Licensor grants you a license to Use the Licensed Work under the terms of the Change License. On and after the Change Date, the Change License terms shall apply, and the restrictions in the Additional Use Grant shall no longer apply.
+
+4. Termination.
+Your rights under this License shall terminate automatically if you breach any of its terms and fail to cure such breach within 30 days of receiving written notice from Licensor.
+
+5. Disclaimer of Warranties and Limitation of Liability.
+THE LICENSED WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION IN CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE LICENSED WORK OR THE USE OR OTHER DEALINGS IN THE LICENSED WORK.
