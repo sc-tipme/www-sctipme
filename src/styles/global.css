@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Manual dark mode, toggled via the "dark" class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-dark: #14324a;
+  --color-brand: #2f7fbf;
+  --color-brand-light: #8fc2e8;
+  --color-brand-ink: #4a4a4a;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-brand-ink);
+}
+
+.dark body {
+  color: var(--color-brand-light);
+}

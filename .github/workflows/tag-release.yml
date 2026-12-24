@@ -1,0 +1,12 @@
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  release:
+    uses: jasonouellet/workflow-templates/tools/tag-release.yml@main

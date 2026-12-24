@@ -1,0 +1,65 @@
+---
+const services = [
+  {
+    title: "Transformation numérique",
+    description:
+      "Diagnostic, planification et accompagnement dans la modernisation de vos processus et outils d'affaires.",
+  },
+  {
+    title: "Adoption des services infonuagiques",
+    description:
+      "Migration et optimisation vers le cloud (Azure, AWS, Cloudflare) adaptées à la réalité des PME.",
+  },
+  {
+    title: "Ingénierie de plateforme, Agilité, DevSecOps",
+    description:
+      "Mise en place de pratiques modernes de livraison logicielle, sécurisées et automatisées.",
+  },
+  {
+    title: "Évolution des pratiques TI",
+    description:
+      "Structuration de la fonction TI, gouvernance et amélioration continue des façons de faire.",
+  },
+  {
+    title: "Automatisation des processus d'affaire",
+    description:
+      "Identification et automatisation des tâches répétitives pour gagner en efficacité.",
+  },
+  {
+    title: "Développement d'applications web",
+    description:
+      "Conception et réalisation d'applications web sur mesure, simples, robustes et évolutives.",
+  },
+  {
+    title: "Recherche de solutions de gestion d'entreprise",
+    description:
+      "Soutien dans le choix et le déploiement de vos systèmes de gestion (ERP, CRM, etc.).",
+  },
+];
+---
+
+<section id="services" class="mx-auto max-w-6xl px-6 py-20">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="text-3xl font-bold text-brand-dark sm:text-4xl dark:text-white">
+      Mes services
+    </h2>
+    <p class="mt-4 text-brand-ink dark:text-brand-light">
+      Des mandats spéciaux, à la carte, pour répondre aux besoins concrets de
+      votre organisation.
+    </p>
+  </div>
+  <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      services.map((service) => (
+        <div class="rounded-2xl border border-slate-100 p-6 shadow-sm transition hover:shadow-md dark:border-white/10 dark:bg-white/5">
+          <h3 class="text-lg font-semibold text-brand-dark dark:text-white">
+            {service.title}
+          </h3>
+          <p class="mt-2 text-sm text-brand-ink dark:text-brand-light">
+            {service.description}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,10 @@
+# Services-Conseils TI PME
+
+> Services conseils en technologie de l'informationi, infonuagique, transformation numérique et cybersécurité.
+> Présent au Bas-Saint-Laurent mais aussi à la grandeur du Québec.
+
+## Pages principales
+
+- [Accueil et carte des immeubles](https://tipme.ca/)
+- [Politique de confidentialité](https://tipme.ca/politique-de-confidentialite/)
+- [Conditions d'utilisation](https://tipme.ca/conditions-d-utilisation/)

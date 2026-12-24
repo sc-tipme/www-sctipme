@@ -1,0 +1,19 @@
+{
+  "specVersion": "1.0",
+  "host": "tipme.ca",
+  "entries": [
+    {
+      "identifier": "urn:air:tipme.ca:site:llms",
+      "displayName": "Services-Conseils TI PME – Services TI pour les PME",
+      "type": "text/markdown",
+      "url": "https://tipme.ca/llms.txt",
+      "description": "Services-Conseils TI pour les PME offrant des solutions informatiques adaptées aux petites et moyennes entreprises au Bas-Saint-Laurent, Québec.",
+      "representativeQueries": [
+        "Services TI pour les PME à Rimouski",
+        "Services TI pour les PME au Bas-Saint-Laurent",
+        "Consultant TI pour les PME à Rimouski",
+        "Consultant TI pour les PME au Bas-Saint-Laurent"
+      ]
+    }
+  ]
+}

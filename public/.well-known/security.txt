@@ -1,0 +1,25 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Contact: mailto:info@tipme.ca
+Contact: https://www.tipme.ca/contact
+Expires: 2030-01-01T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://www.tipme.ca/.well-known/security.txt
+Encryption: https://www.tipme.ca/.well-known/pgp-key.txt
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEECXky8Ea0v6Ch96PN3mxO5pnSEcIFAmqhTf4ACgkQ3mxO5pnS
+EcJMaw//a6e+RHnwFrgpEA7r+zlU3HI3SYFI0/m9yyP8fHF6mjXw8aoJcfGODDWP
+dmcV4Fs227nG7jL/BDdqp3sCW7DZY/71heM3/0YZEScq2BdHqQPdSov+sbquapp/
+D0HmNJ/magIV91JrPK9kAHYcx1g+SynDQkJ14k+yl3BrltjXKg3DIP03V0JdXZcJ
+vTTYenP0GtweN7WiehoJfhc0S7aoc4635I4KARWQU1IG1K3juRb0ucrmSWsY6V0l
+JSw5xeDFBC1qm+qWh2uiYm6my/bCp1usIHVba3tF3f6dABM/pEAnPW85GJNEPKle
+fsTeovyrvSS1KZO2u+vSfe/rHq2UBoZtZEM8aEyatQY5TyXGoTPo9TPZevECgPqm
+/3N+0XU1rFY1NsMrVfpuu9KVRJq0DPU6kbAHIWRIP+Lz4F+BsDyyzGc+AWsH20wP
+FAAYIhn3GkKYgv53ZzmIw67k2saIXzWh0mTjCpPXf9mtVComkIwAJSr0JHOkV9x8
+TxxPvMyihDOVHbD9Wm86T6/P8CYTszLUbbG2y8ZA1R7GxdtLywo/7ih3DTRl2QmO
+w2oCr1NGeVxhilvexRlSAaNhsMKy85mSBuPhAiYDltEzk65SigKh/MVKa08m9UZH
+hJi0FhJ9HpzsK4+JkEDdfsYDDdMurmjbEK+ViYmfxsQiavaUjpw=
+=rUer
+-----END PGP SIGNATURE-----
